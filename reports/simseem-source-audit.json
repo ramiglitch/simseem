@@ -1,0 +1,40 @@
+{
+  "source": "https://www.simseem.com/",
+  "audited_at": "2026-12-07",
+  "method": "Read-only Firecrawl inspection; the local Playwright importer cannot reach the source from this runtime (ERR_CONNECTION_RESET).",
+  "official_product_sitemap": "https://www.simseem.com/store-products-sitemap.xml",
+  "product_sitemap_urls": 2633,
+  "product_pages_individually_verified": 1,
+  "imported_source_products": 0,
+  "category_and_catalogue_routes_inspected": 22,
+  "routes": [
+    { "path": "/histoire-et-politique", "title": "Histoire et politique", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/droit-en-francais", "title": "Droit en francais", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/religion", "title": "Religion", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/litterature-en-francais", "title": "Litterature en francais", "status": 200, "unique_product_links_visible": 30, "pagination_control_visible": true },
+    { "path": "/histoire-et-politique-1", "title": "Histoire et politique", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/religion-en-arabe", "title": "Religion en arabe", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/droit-en-arabe", "title": "Droit en arabe", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/livres-en-arabe-1", "title": "Livres en Arabe", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/litt%C3%A9rature-en-arabe", "title": "Littérature en arabe", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/livres-en-anglais", "title": "CONTACT", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/livres-en-anglais-1", "title": "Livres en Anglais", "status": 200, "unique_product_links_visible": 24 },
+    { "path": "/universitaire", "title": "universitaire", "status": 200, "unique_product_links_visible": 0 },
+    { "path": "/essais-t-moignages", "title": "Histoire/Essais/Témoignages/Documents...", "status": 200, "unique_product_links_visible": 30 },
+    { "path": "/jeunesse", "title": "Jeunesse", "status": 200, "unique_product_links_visible": 18 },
+    { "path": "/livres-universitaires", "title": "Livres universitaires", "status": 200, "unique_product_links_visible": 8 },
+    { "path": "/litt-rature-trang-re", "title": "Littérature étrangère", "status": 200, "unique_product_links_visible": 15 },
+    { "path": "/litt-ratures-nouvelles", "title": "Littérature algérienne", "status": 200, "unique_product_links_visible": 30 },
+    { "path": "/bien%C3%AAtreetviepratique", "title": "Bien-être & vie pratique", "status": 200, "unique_product_links_visible": 30 },
+    { "path": "/books-in-english", "title": "Books in english", "status": 200, "unique_product_links_visible": 20, "pagination_control_visible": true },
+    { "path": "/nouveaut-s", "title": "Nouveautés", "status": 200, "unique_product_links_visible": 18 },
+    { "path": "/catalogue", "title": "Catalogue", "status": 200, "unique_product_links_visible": 18, "pagination_control_visible": true },
+    { "path": "/livres-en-arabe", "title": "A propos", "status": 200, "unique_product_links_visible": 0 }
+  ],
+  "limitations": [
+    "The sitemap gives canonical product page URLs, not authoritative prices, availability, stock, or complete product metadata.",
+    "Pagination controls are dynamically loaded; the read-only page scrape exposed only the initial visible products on several routes.",
+    "Direct detail-page crawling at the scale of 2,633 URLs exceeds the 766 Firecrawl credits remaining at audit time.",
+    "No product data or cover images were imported from incomplete source results."
+  ]
+}

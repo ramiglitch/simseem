@@ -1,0 +1,67 @@
+{
+  "source": "https://www.simseem.com",
+  "started_at": "2026-12-07T18:41:53.459Z",
+  "mode": "dry-run",
+  "discovered": 0,
+  "imported": 0,
+  "dry_run_ready": 0,
+  "duplicated": 0,
+  "incomplete": 0,
+  "missing_covers": 0,
+  "categories_imported": 0,
+  "inaccessible_pages": [
+    {
+      "url": "https://www.simseem.com/catalogue",
+      "section": "catalogue",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/catalogue\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/catalogue\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/nouveaut-s",
+      "section": "new",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/nouveaut-s\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/nouveaut-s\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/litt-ratures-nouvelles",
+      "section": "Littérature algérienne",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/litt-ratures-nouvelles\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/litt-ratures-nouvelles\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/litt-rature-trang-re",
+      "section": "Littérature étrangère",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/litt-rature-trang-re\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/litt-rature-trang-re\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/bien%C3%AAtreetviepratique",
+      "section": "Bien-être et vie pratique",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/bien%C3%AAtreetviepratique\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/bien%C3%AAtreetviepratique\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/essais-t-moignages",
+      "section": "Essais et témoignages",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/essais-t-moignages\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/essais-t-moignages\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/jeunesse",
+      "section": "Jeunesse",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/jeunesse\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/jeunesse\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/books-in-english",
+      "section": "Books in English",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/books-in-english\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/books-in-english\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/livres-universitaires",
+      "section": "Livres universitaires",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/livres-universitaires\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/livres-universitaires\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "url": "https://www.simseem.com/livres-arabes",
+      "section": "Livres en arabe",
+      "reason": "page.goto: net::ERR_CONNECTION_RESET at https://www.simseem.com/livres-arabes\nCall log:\n\u001b[2m  - navigating to \"https://www.simseem.com/livres-arabes\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ],
+  "products_missing_required_fields": [],
+  "products": [],
+  "finished_at": "2026-12-07T18:42:02.649Z"
+}

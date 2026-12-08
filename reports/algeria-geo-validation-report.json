@@ -1,0 +1,42 @@
+{
+  "validated_at": "2026-12-08T19:26:35.013Z",
+  "status": "PASS",
+  "summary": {
+    "wilayas_discovered": 69,
+    "wilayas_verified": 69,
+    "communes_discovered": 32,
+    "communes_verified": 32,
+    "national_communes_total_law_26_06": 1541,
+    "localities_discovered": 18,
+    "postal_codes_discovered": 18,
+    "postal_codes_verified": 16,
+    "postal_codes_unverified_or_review": 2,
+    "conflicting_records": 0,
+    "wilayas_missing_commune_coverage": 43
+  },
+  "errors": [],
+  "conflicts": [],
+  "warnings": [
+    "43 wilayas do not yet have imported commune rows and will use the customer-provided fallback policy until official commune datasets are imported."
+  ],
+  "sources": [
+    {
+      "id": "joradp-law-26-06",
+      "name": "Journal Officiel de la République Algérienne (JORADP) — Loi n° 26-06 & Décret présidentiel n° 26-206",
+      "type": "official_government",
+      "url": "https://www.joradp.dz"
+    },
+    {
+      "id": "algerie-poste-directory",
+      "name": "Algérie Poste — Portail Officiel & BaridiMap",
+      "type": "official_postal",
+      "url": "https://www.poste.dz"
+    },
+    {
+      "id": "dz-secondary-corroboration",
+      "name": "Secondary Algerian Territorial & Postal References (Wikipedia / DzBuild / GeoAlgeria)",
+      "type": "secondary_corroboration",
+      "url": "https://fr.wikipedia.org/wiki/Liste_des_wilayas_d%27Alg%C3%A9rie"
+    }
+  ]
+}

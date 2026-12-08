@@ -1,0 +1,35 @@
+[
+  {
+    "source_id": "joradp-law-26-06",
+    "source_name": "Journal Officiel de la République Algérienne (JORADP) — Loi n° 26-06 & Décret présidentiel n° 26-206",
+    "source_url": "https://www.joradp.dz",
+    "source_type": "official_government",
+    "retrieved_at": "2026-12-08T19:23:00Z",
+    "source_published_at": "2026-04-05",
+    "licensing": "Public Algerian legislative publication (Secrétariat Général du Gouvernement)",
+    "coverage": "All 69 Algerian Wilayas (01-69) and national count of 1,541 communes.",
+    "known_limitations": "Published as PDF gazettes (JO n° 25 of 5 April 2026 and JO n° 40 of 3 June 2026), not as a machine-readable CSV/JSON table of all 1,541 communes."
+  },
+  {
+    "source_id": "algerie-poste-directory",
+    "source_name": "Algérie Poste — Portail Officiel & BaridiMap",
+    "source_url": "https://www.poste.dz",
+    "source_type": "official_postal",
+    "retrieved_at": "2026-12-08T19:23:00Z",
+    "source_published_at": null,
+    "licensing": "Official public postal directory; no open bulk dataset license published.",
+    "coverage": "Official 5-digit Algerian postal codes (Wilaya chef-lieu and postal distribution offices via BaridiMap).",
+    "known_limitations": "Interactive web lookup only; no official bulk CSV/JSON download available. Postal code renumbering for the 11 newly promoted Wilayas (59-69) is in administrative transition and cannot be assumed algorithmically."
+  },
+  {
+    "source_id": "dz-secondary-corroboration",
+    "source_name": "Secondary Algerian Territorial & Postal References (Wikipedia / DzBuild / GeoAlgeria)",
+    "source_url": "https://fr.wikipedia.org/wiki/Liste_des_wilayas_d%27Alg%C3%A9rie",
+    "source_type": "secondary_corroboration",
+    "retrieved_at": "2026-12-08T19:23:00Z",
+    "source_published_at": "2026-06-03",
+    "licensing": "CC BY-SA 4.0 (Wikipedia); secondary reference only.",
+    "coverage": "Corroborates French/Arabic names for 69 Wilayas and major chef-lieu postal codes.",
+    "known_limitations": "Secondary source only; never treated as sole authoritative proof for commune-level postal codes."
+  }
+]
