@@ -1,0 +1,2667 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #035772;
+  --teal-hover: #4d8495;
+  --teal-dark: #034459;
+  --teal-tint: #7daab9;
+  --surface: #f1f1f1;
+  --paper: #ffffff;
+  --ink: #091405;
+  --ink-muted: #626462;
+  --ink-soft: #949593;
+  --line: #d9dbd8;
+  --contact-border: #373b4d;
+  --taupe: #7b736f;
+  --taupe-hover: #59514d;
+  --font-serif-display: var(--font-trirong), Georgia, "Times New Roman", serif;
+  --font-sans-body: var(--font-poppins), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-poppins), sans-serif;
+  --font-brand: var(--font-trirong), "Times New Roman", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+.cover-link {
+  display: contents;
+}
+
+.catalog-message {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+/* ==================== STICKY 2-ROW HEADER (#F1F1F1) ==================== */
+.simseem-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.simseem-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 4% 12px;
+}
+
+.simseem-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.simseem-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.simseem-mobile-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: var(--ink);
+}
+
+.simseem-logo {
+  font-family: var(--font-brand);
+  font-size: 40px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.simseem-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-ig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+.social-fb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background: #3b5998;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.simseem-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.simseem-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.simseem-nav > a,
+.simseem-nav-dropdown > a {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #000000;
+  background: var(--surface);
+  border-radius: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.simseem-nav > a:hover,
+.simseem-nav-dropdown > a:hover {
+  background: var(--teal-hover);
+  color: #ffffff;
+}
+
+.simseem-nav > a.is-active,
+.simseem-nav-dropdown > a.is-active {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.simseem-nav-dropdown {
+  position: relative;
+}
+
+.simseem-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+  z-index: 60;
+}
+
+.simseem-nav-dropdown:hover .simseem-dropdown-menu,
+.simseem-nav-dropdown:focus-within .simseem-dropdown-menu {
+  display: block;
+}
+
+.simseem-dropdown-menu a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.simseem-dropdown-menu a:hover {
+  background: #eef4f6;
+  color: var(--teal);
+}
+
+.simseem-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.simseem-search-wrap {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+}
+
+.simseem-search-form {
+  display: flex;
+  height: 40px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.simseem-search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  font-size: 15px;
+  color: #323232;
+  background: transparent;
+}
+
+.simseem-search-form input::placeholder {
+  color: #787878;
+}
+
+.simseem-search-form button {
+  width: 44px;
+  border: 0;
+  background: var(--teal);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease;
+}
+
+.simseem-search-form button:hover {
+  background: var(--teal-dark);
+}
+
+.simseem-search-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+  z-index: 70;
+  padding: 10px 0;
+}
+
+.ac-group {
+  padding: 4px 14px 8px;
+}
+
+.ac-heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.ac-book-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ac-book-row:hover strong {
+  color: var(--teal);
+}
+
+.ac-thumb {
+  width: 36px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #f5f5f5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.ac-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ac-book-row strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ac-book-row span {
+  font-size: 12px;
+  color: var(--teal);
+}
+
+.ac-page-row {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ac-page-row strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ac-page-row span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-all-link {
+  display: block;
+  padding: 10px 14px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.simseem-cart-btn {
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.simseem-bag-svg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.simseem-bag-count {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.menu-shade {
+  display: none;
+}
+
+/* ==================== BUTTONS ==================== */
+.simseem-taupe-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  height: 36px;
+  padding: 0 28px;
+  border-radius: 100px;
+  border: 1px solid var(--taupe);
+  background: var(--taupe);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.simseem-taupe-pill:hover {
+  background: var(--taupe-hover);
+  border-color: #ffffff;
+}
+
+.simseem-taupe-pill-lg {
+  min-width: 156px;
+  height: 48px;
+  font-size: 18px;
+}
+
+.simseem-teal-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 100px;
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.simseem-teal-pill:hover:not(:disabled) {
+  background: var(--teal-dark);
+}
+
+.simseem-teal-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.simseem-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 100px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.simseem-dark-pill:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.simseem-dark-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.simseem-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 34px;
+  border-radius: 100px;
+  border: 1px solid var(--teal);
+  background: transparent;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.simseem-outline-pill:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.simseem-text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+/* ==================== 1. HOMEPAGE ==================== */
+.simseem-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+  background: #ffffff;
+}
+
+.simseem-hero-media {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.simseem-hero-media img {
+  object-fit: cover;
+}
+
+.simseem-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 11%;
+  background: #ffffff;
+}
+
+.simseem-hero-copy h1 {
+  font-family: var(--font-serif-display);
+  font-size: clamp(48px, 5.2vw, 72px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.simseem-hero-copy p {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: #2c2d2c;
+  max-width: 460px;
+  margin: 0 0 34px;
+}
+
+.simseem-home-nouveautes {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 4% 80px;
+  background: #ffffff;
+}
+
+.simseem-home-nouveautes h2 {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 42px;
+}
+
+.simseem-carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.simseem-carousel-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.simseem-carousel-arrow {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.simseem-carousel-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ==================== PRODUCT CARD ==================== */
+.simseem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.simseem-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f6f6f6;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.simseem-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.simseem-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  letter-spacing: 0.03em;
+  z-index: 2;
+}
+
+.simseem-badge.inline-badge {
+  position: static;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.simseem-quick-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 13px;
+  transform: translateY(100%);
+  transition: transform 0.2s ease;
+}
+
+.simseem-card-media:hover .simseem-quick-bar,
+.simseem-quick-bar:focus {
+  transform: translateY(0);
+}
+
+.simseem-card-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.simseem-card-title:hover {
+  color: var(--teal);
+}
+
+.simseem-card-rule {
+  width: 24px;
+  height: 1px;
+  background: #c5c7c4;
+  margin: 10px auto 8px;
+}
+
+.simseem-card-price {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.simseem-card-add {
+  margin-top: 12px;
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--teal);
+  background: #ffffff;
+  color: var(--teal);
+  font-size: 13px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.simseem-card-add:hover:not(:disabled) {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.simseem-card-add:disabled {
+  border-color: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.missing-cover {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background: #eceff0;
+  color: var(--teal-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.missing-cover small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+/* ==================== NOUS CONTACTER ==================== */
+.simseem-contact-section {
+  position: relative;
+  min-height: 620px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+}
+
+.simseem-contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.simseem-contact-card {
+  position: relative;
+  z-index: 1;
+  width: min(940px, 100%);
+  text-align: center;
+}
+
+.simseem-contact-card h2 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.simseem-contact-socials {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.simseem-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.simseem-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.simseem-contact-form input,
+.simseem-contact-form textarea {
+  width: 100%;
+  border: 2px solid var(--contact-border);
+  border-radius: 0;
+  background: #ffffff;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--ink);
+  outline: 0;
+}
+
+.simseem-contact-form input:focus,
+.simseem-contact-form textarea:focus {
+  border-color: var(--teal);
+}
+
+.simseem-contact-submit {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.simseem-contact-success {
+  color: var(--teal-dark);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* ==================== FOOTER (#F1F1F1) ==================== */
+.simseem-footer {
+  background: var(--surface);
+  padding: 44px 20px 28px;
+  margin-top: auto;
+  border-top: 1px solid #e2e2e2;
+}
+
+.simseem-footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.simseem-footer-brand {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.simseem-newsletter h3 {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.simseem-newsletter form {
+  width: min(410px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.simseem-newsletter input {
+  height: 38px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: 0;
+}
+
+.simseem-newsletter button {
+  height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+
+.simseem-newsletter button:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.simseem-newsletter-ok {
+  color: var(--teal);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.simseem-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 26px 0 18px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.simseem-footer-links a:hover {
+  color: var(--teal);
+}
+
+.simseem-copyright {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==================== LISTING / CATALOGUE / NOUVEAUTÉS / CATEGORIES ==================== */
+.simseem-listing-page {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 4% 80px;
+}
+
+.simseem-listing-header {
+  margin-bottom: 28px;
+}
+
+.simseem-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.simseem-breadcrumbs a:hover {
+  color: var(--teal);
+}
+
+.simseem-listing-header h1 {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--ink);
+}
+
+.simseem-collection-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.simseem-collection-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 13px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.simseem-collection-chip:hover {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.simseem-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px 18px;
+}
+
+.simseem-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 18px;
+}
+
+.simseem-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+
+.simseem-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.simseem-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.simseem-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.simseem-sort select {
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.simseem-category-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.simseem-sidebar h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.simseem-filter-group {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.simseem-filter-toggle {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+}
+
+.simseem-filter-toggle svg.rot {
+  transform: rotate(180deg);
+}
+
+.simseem-filter-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.simseem-filter-links a {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 2px 0;
+}
+
+.simseem-filter-links a:hover,
+.simseem-filter-links a.is-active {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.simseem-price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.simseem-price-filter input,
+.simseem-price-filter select {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.simseem-pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 44px;
+}
+
+.simseem-pagination button {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.simseem-pagination button.is-current {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+/* ==================== À PROPOS (/livres-en-arabe) ==================== */
+.simseem-about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+
+.simseem-about-photo {
+  position: relative;
+  min-height: 500px;
+}
+
+.simseem-about-photo img {
+  object-fit: cover;
+}
+
+.simseem-about-body {
+  padding: 72px 11%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.simseem-about-body h1 {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin: 0 0 28px;
+  color: var(--ink);
+}
+
+.simseem-about-body p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #323232;
+  margin: 0 0 16px;
+}
+
+.simseem-about-contact {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.simseem-about-contact a {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+/* ==================== POLITIQUE DE LA BOUTIQUE ==================== */
+.simseem-policy-page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 4% 80px;
+}
+
+.simseem-policy-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: stretch;
+  margin-bottom: 64px;
+}
+
+.simseem-policy-text h1 {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 500;
+  margin: 0 0 24px;
+}
+
+.simseem-policy-text h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin: 24px 0 8px;
+}
+
+.simseem-policy-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #323232;
+  margin: 0 0 12px;
+}
+
+.simseem-policy-media {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.simseem-policy-media img {
+  object-fit: cover;
+}
+
+.simseem-tariffs-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.simseem-tariffs-header h2 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.simseem-tariffs-header p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.simseem-wilaya-filter {
+  width: 280px;
+  max-width: 100%;
+  height: 40px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.simseem-tariffs-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.simseem-tariffs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.simseem-tariffs-table th {
+  background: var(--teal);
+  color: #ffffff;
+  font-weight: 500;
+  padding: 12px 16px;
+}
+
+.simseem-tariffs-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #ececec;
+}
+
+.simseem-tariffs-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* ==================== SEARCH RESULTS (/search) ==================== */
+.simseem-search-page {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 4% 80px;
+}
+
+.simseem-search-page h1 {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 400;
+  margin: 0 0 28px;
+}
+
+.simseem-search-page-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 6px;
+  padding: 6px 8px 6px 14px;
+  background: #ffffff;
+  margin-bottom: 28px;
+}
+
+.search-page-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.simseem-search-page-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 15px;
+}
+
+.search-clear-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 4px;
+}
+
+.search-submit-pill {
+  border: 0;
+  background: var(--teal);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.simseem-search-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.simseem-search-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.simseem-search-tabs button.is-active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+  font-weight: 500;
+}
+
+.simseem-search-group {
+  margin-bottom: 44px;
+}
+
+.simseem-search-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.simseem-search-group h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.simseem-pages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.simseem-page-result {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease;
+}
+
+.simseem-page-result:hover {
+  border-color: var(--teal);
+}
+
+.simseem-page-result h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--teal-dark);
+}
+
+.simseem-page-result p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.simseem-page-result span {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ==================== PRODUCT DETAIL (/product-page/<slug>) ==================== */
+.simseem-product-page {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 4% 80px;
+}
+
+.simseem-product-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.simseem-prev-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.simseem-prev-next a:hover {
+  color: var(--teal);
+}
+
+.simseem-prev-next .is-disabled {
+  color: var(--ink-soft);
+}
+
+.simseem-product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 54px;
+  align-items: start;
+}
+
+.simseem-product-cover-box {
+  border: 1px solid var(--line);
+  background: #fafafa;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.simseem-product-cover-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.simseem-product-synopsis {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #323232;
+}
+
+.simseem-product-right h1 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.simseem-product-author {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+}
+
+.simseem-product-price {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.simseem-qty-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.simseem-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  width: max-content;
+  height: 40px;
+  background: #ffffff;
+}
+
+.simseem-qty-stepper.sm {
+  height: 30px;
+}
+
+.simseem-qty-stepper button {
+  width: 34px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.simseem-qty-stepper.sm button {
+  width: 26px;
+}
+
+.simseem-qty-stepper span {
+  min-width: 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.simseem-product-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.simseem-out-stock-box {
+  padding: 12px 16px;
+  border: 1px solid #e0c8c4;
+  background: #fcf4f3;
+  color: #8f3529;
+  font-size: 14px;
+  margin: 16px 0 24px;
+}
+
+.simseem-meta-accordions {
+  border-top: 1px solid var(--line);
+}
+
+.simseem-meta-accordions details {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.simseem-meta-accordions summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.simseem-meta-accordions details p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ==================== CART PAGE (/cart-page) ==================== */
+.simseem-cart-page {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 4% 80px;
+}
+
+.simseem-cart-page-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.simseem-cart-col h1,
+.simseem-order-summary h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+
+.simseem-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+
+.simseem-empty-cart-page {
+  text-align: center;
+  padding: 64px 20px;
+}
+
+.simseem-empty-cart-page p {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.simseem-empty-cart-page a {
+  color: var(--teal);
+  text-decoration: underline;
+  font-size: 15px;
+}
+
+.simseem-cart-page-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto auto 32px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.simseem-cart-page-thumb {
+  width: 76px;
+  height: 104px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.simseem-cart-page-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.simseem-cart-page-info strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.simseem-unit-price {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.simseem-line-total {
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 96px;
+  text-align: right;
+}
+
+.simseem-trash-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+}
+
+.simseem-trash-btn:hover {
+  color: #9b3025;
+}
+
+.simseem-cart-extras {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.simseem-extra-toggle {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.simseem-promo-row {
+  display: flex;
+  gap: 8px;
+  width: min(360px, 100%);
+}
+
+.simseem-promo-row input {
+  flex: 1;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.simseem-promo-row button {
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.simseem-promo-note {
+  color: var(--teal-dark);
+  font-size: 12px;
+}
+
+.simseem-cart-note-input {
+  width: min(440px, 100%);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.simseem-order-summary {
+  background: #fafafa;
+  border: 1px solid var(--line);
+  padding: 26px;
+}
+
+.simseem-summary-line,
+.simseem-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.simseem-summary-total {
+  font-size: 18px;
+}
+
+.simseem-shipping-estimator {
+  margin: 16px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.simseem-shipping-estimator > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.simseem-shipping-estimator select {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.simseem-delivery-modes {
+  display: flex;
+  gap: 14px;
+  margin: 10px 0 6px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.simseem-delivery-modes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.simseem-shipping-estimator small,
+.simseem-tax-note {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.simseem-secure-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ==================== MODALS & CART DRAWER ==================== */
+.modal-shade,
+.cart-shade,
+.checkout-shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 20, 5, 0.55);
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.cart-shade {
+  display: block;
+  padding: 0;
+}
+
+.simseem-quick-modal {
+  width: min(860px, 95vw);
+  background: #ffffff;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  gap: 36px;
+  position: relative;
+  align-items: center;
+}
+
+.modal-close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 4px;
+}
+
+.simseem-quick-cover {
+  aspect-ratio: 3 / 4;
+  background: #f6f6f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.simseem-quick-cover img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.simseem-quick-info h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.simseem-quick-author {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.simseem-quick-price {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.simseem-quick-details-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--teal);
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.simseem-cart-drawer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18);
+}
+
+.simseem-drawer-head {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.simseem-drawer-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.simseem-drawer-head button {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+}
+
+.simseem-drawer-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 22px;
+}
+
+.simseem-drawer-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.simseem-drawer-thumb {
+  width: 60px;
+  height: 82px;
+  background: #f5f5f5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.simseem-drawer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.simseem-drawer-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.simseem-drawer-item-top strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.simseem-drawer-item-top button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.simseem-drawer-price {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 4px 0 8px;
+}
+
+.simseem-drawer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.simseem-drawer-foot {
+  border-top: 1px solid var(--line);
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fafafa;
+}
+
+.simseem-drawer-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.simseem-drawer-empty,
+.simseem-drawer-body {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* ==================== FULL-SCREEN SIMSEEM PAIEMENT ==================== */
+.simseem-pay-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.simseem-pay-header {
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.simseem-pay-header-inner,
+.simseem-pay-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.simseem-pay-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  letter-spacing: 0.1em;
+  font-size: 16px;
+}
+
+.simseem-pay-brand strong {
+  font-weight: 800;
+  color: #000000;
+}
+
+.simseem-pay-brand span {
+  font-weight: 300;
+  color: #333333;
+}
+
+.simseem-pay-back {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13.5px;
+  color: #111111;
+}
+
+.simseem-pay-body {
+  flex: 1;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.simseem-pay-left {
+  padding: 36px 48px 56px 32px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.simseem-pay-right {
+  padding: 36px 32px 56px 48px;
+}
+
+.simseem-pay-summary-sticky {
+  position: sticky;
+  top: 96px;
+}
+
+.simseem-pay-step {
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.simseem-pay-step:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.simseem-pay-step.is-muted h2 {
+  color: #8b8f94;
+  font-weight: 400;
+}
+
+.simseem-pay-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.simseem-pay-step-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #111111;
+}
+
+.simseem-pay-edit-link {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  font-size: 13px;
+  color: #333333;
+}
+
+.simseem-pay-collapsed-summary {
+  margin: -6px 0 0;
+  font-size: 13.5px;
+  color: #555555;
+}
+
+.simseem-pay-subhead {
+  margin: 14px 0 2px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+}
+
+.simseem-pay-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.simseem-pay-row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.simseem-pay-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #222222;
+  min-width: 0;
+}
+
+.simseem-pay-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.simseem-pay-inline-switch {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  color: #035772;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.simseem-pay-field input,
+.simseem-pay-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  border: 1px solid #cfd4dc;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #111111;
+  outline: 0;
+  text-overflow: ellipsis;
+}
+
+.simseem-pay-slot {
+  display: block;
+  min-height: 17px;
+  line-height: 17px;
+  font-size: 11.5px;
+  color: #b91c1c;
+}
+
+.simseem-pay-slot.is-verified {
+  color: #035772;
+}
+
+.simseem-pay-slot.is-muted {
+  color: #6b7280;
+}
+
+.simseem-pay-err-slot {
+  min-height: 18px;
+  line-height: 18px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.simseem-pay-field input:focus,
+.simseem-pay-field select:focus {
+  border-color: #000000;
+}
+
+.simseem-pay-phone-wrap {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid #cfd4dc;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.simseem-pay-phone-wrap:focus-within {
+  border-color: #000000;
+}
+
+.simseem-pay-flag {
+  padding: 0 12px;
+  font-size: 13px;
+  color: #333333;
+  border-right: 1px solid #e5e7eb;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.simseem-pay-phone-wrap input {
+  border: 0 !important;
+  flex: 1;
+  height: 100%;
+}
+
+.simseem-pay-black-btn {
+  margin-top: 8px;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 4px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.18s ease;
+}
+
+.simseem-pay-black-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.simseem-pay-black-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.simseem-pay-radio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.simseem-pay-radio-card.is-selected {
+  border-color: #000000;
+  background: #fafafa;
+}
+
+.simseem-pay-radio-card > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.simseem-pay-radio-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.simseem-pay-radio-card small {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.simseem-pay-err {
+  color: #b91c1c;
+  font-size: 12px;
+  margin: 0;
+}
+
+.simseem-pay-right h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111111;
+}
+
+.simseem-pay-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.simseem-pay-item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.simseem-pay-thumb {
+  position: relative;
+  width: 54px;
+  height: 72px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+}
+
+.simseem-pay-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.simseem-pay-qty-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #4b5563;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.simseem-pay-item-title {
+  font-size: 14px;
+  color: #111111;
+  line-height: 1.4;
+}
+
+.simseem-pay-item-price {
+  font-size: 14px;
+  color: #111111;
+  white-space: nowrap;
+}
+
+.simseem-pay-promo-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.simseem-pay-promo-btn {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+}
+
+.simseem-pay-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: #222222;
+}
+
+.simseem-pay-totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.simseem-pay-grand-total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 18px;
+  color: #000000;
+}
+
+.simseem-pay-footer {
+  border-top: 1px solid #e5e7eb;
+  font-size: 13px;
+  color: #333333;
+}
+
+.simseem-pay-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .simseem-pay-body {
+    grid-template-columns: 1fr;
+  }
+  .simseem-pay-left {
+    padding: 24px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .simseem-pay-right {
+    padding: 24px 20px;
+  }
+  .simseem-pay-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== CHECKOUT MODAL ==================== */
+.checkout-card {
+  position: relative;
+  background: #ffffff;
+  width: min(520px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 32px;
+}
+
+.simseem-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.checkout-card h2 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.checkout-card > p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0 0 18px;
+}
+
+.checkout-order-summary {
+  padding: 14px;
+  background: #f5f8f9;
+  border: 1px solid #d6e4e8;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.checkout-order-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.checkout-order-summary > b {
+  display: block;
+  border-top: 1px solid #d6e4e8;
+  padding-top: 8px;
+  margin-top: 6px;
+  color: var(--teal-dark);
+}
+
+.checkout-card form {
+  display: grid;
+  gap: 13px;
+}
+
+.checkout-card label {
+  font-size: 13px;
+  display: grid;
+  gap: 5px;
+}
+
+.checkout-card input,
+.checkout-card select,
+.checkout-card textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.checkout-card label small,
+.checkout-error,
+.cart-stock-error {
+  color: #a0382d;
+  font-size: 12px;
+  margin: 0;
+}
+
+.checkout-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.confirmation-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e3f0f4;
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1200px) {
+  .simseem-grid-6 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .simseem-grid-5,
+  .simseem-carousel-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .simseem-search-wrap {
+    width: 260px;
+  }
+}
+
+@media (max-width: 960px) {
+  .simseem-hero,
+  .simseem-about-split,
+  .simseem-policy-split,
+  .simseem-product-grid,
+  .simseem-cart-page-grid {
+    grid-template-columns: 1fr;
+  }
+  .simseem-hero-media {
+    min-height: 360px;
+  }
+  .simseem-category-layout {
+    grid-template-columns: 1fr;
+  }
+  .simseem-grid-6,
+  .simseem-grid-5,
+  .simseem-carousel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .simseem-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .simseem-mobile-toggle {
+    display: inline-flex;
+  }
+  .simseem-logo {
+    font-size: 28px;
+  }
+  .simseem-header-bar {
+    gap: 10px;
+  }
+  .simseem-header-actions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .simseem-search-wrap {
+    flex: 1;
+    width: auto;
+  }
+  .simseem-nav {
+    position: fixed;
+    top: 108px;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 84vw);
+    background: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 6px;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    z-index: 95;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.14);
+    overflow-y: auto;
+  }
+  .simseem-nav.is-open {
+    transform: translateX(0);
+  }
+  .simseem-nav > a,
+  .simseem-nav-dropdown > a {
+    width: 100%;
+    height: 42px;
+  }
+  .simseem-dropdown-menu {
+    position: static;
+    display: block;
+    box-shadow: none;
+    border: 0;
+    padding-left: 12px;
+    max-height: none;
+  }
+  .menu-shade {
+    display: block;
+    position: fixed;
+    inset: 108px 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 90;
+    border: 0;
+  }
+  .simseem-grid-6,
+  .simseem-grid-5,
+  .simseem-grid-3,
+  .simseem-carousel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .simseem-contact-row {
+    grid-template-columns: 1fr;
+  }
+  .simseem-quick-modal {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .simseem-cart-page-row {
+    grid-template-columns: 60px 1fr auto;
+  }
+  .simseem-line-total {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
